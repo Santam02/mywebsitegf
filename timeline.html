@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Timeline ❤️</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+
+        .timeline-section{
+            width:90%;
+            max-width:1100px;
+            margin:120px auto 80px;
+            position:relative;
+        }
+
+        .timeline-title{
+            text-align:center;
+            margin-bottom:70px;
+        }
+
+        .timeline-title h1{
+            font-size:50px;
+            margin-bottom:15px;
+        }
+
+        .timeline-title p{
+            color:#ececec;
+        }
+
+        .timeline{
+            position:relative;
+            margin-top:40px;
+        }
+
+        .timeline::before{
+            content:"";
+            position:absolute;
+            left:50%;
+            top:0;
+            width:4px;
+            height:100%;
+            background:#ff4d88;
+            transform:translateX(-50%);
+        }
+
+        .event{
+            width:45%;
+            background:rgba(255,255,255,.12);
+            backdrop-filter:blur(15px);
+            border-radius:20px;
+            padding:20px;
+            margin-bottom:60px;
+            box-shadow:0 15px 30px rgba(0,0,0,.25);
+            position:relative;
+        }
+
+        .event img{
+            width:100%;
+            height:540px;
+            object-fit:cover;
+            border-radius:15px;
+            margin-top:15px;
+        }
+
+        .event h3{
+            margin-bottom:8px;
+        }
+
+        .event p{
+            line-height:1.7;
+            color:#eee;
+        }
+
+        .event.left{
+            margin-right:auto;
+        }
+
+        .event.right{
+            margin-left:auto;
+        }
+
+        .event::after{
+            content:"❤️";
+            position:absolute;
+            top:30px;
+            width:22px;
+            height:22px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#ff4d88;
+            background:#fff;
+            border-radius:50%;
+            font-size:12px;
+        }
+
+        .event.left::after{
+            right:-48px;
+        }
+
+        .event.right::after{
+            left:-48px;
+        }
+
+        .date{
+            display:inline-block;
+            padding:8px 16px;
+            background:#ff4d88;
+            border-radius:30px;
+            font-size:14px;
+            margin-bottom:15px;
+        }
+
+        @media(max-width:768px){
+
+            .timeline::before{
+                left:20px;
+            }
+
+            .event{
+                width:calc(100% - 50px);
+                margin-left:50px !important;
+            }
+
+            .event.left::after,
+            .event.right::after{
+                left:-40px;
+            }
+
+            .timeline-title h1{
+                font-size:36px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+<nav>
+
+<div class="logo">❤️ Forever</div>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="timeline.html">Timeline</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="letters.html">Letters</a></li>
+<li><a href="game.html">Game</a></li>
+<li><a href="surprise.html">Surprise</a></li>
+</ul>
+
+</nav>
+</header>
+
+<section class="timeline-section">
+
+<div class="timeline-title">
+<h1>Our Journey Together ❤️</h1>
+<p>A small journey of our 13 months of togetherness my love 💗.</p>
+</div>
+
+<div class="timeline">
+
+<div class="event left fade-up">
+
+<span class="date">30 Jun 2025</span>
+
+<h3>🌸 The First Chat</h3>
+
+<p>
+This is where everything began. I found my closest and dearest heart ❤️
+</p>
+
+<img src="assets/images/timeline1.jpg" alt="Memory 1">
+
+</div>
+
+<div class="event right fade-up">
+
+<span class="date">21 Dec 2025</span>
+
+<h3>💖 First Date</h3>
+
+<p>
+I dont have any pictures of our first date, but you are always my most special memory which doesnt need any picture for description my love❤️
+</p>
+
+<img src="assets/images/timeline2.jpg" alt="Memory 2">
+
+</div>
+
+<div class="event left fade-up">
+
+<span class="date">10 Oct 2025</span>
+
+<h3>📸 Favorite Photo</h3>
+
+<p>
+All your photos are my favorite my dear and you are the most favorite of all 💝
+</p>
+
+<img src="assets/images/timeline3.jpg" alt="Memory 3">
+
+</div>
+
+<div class="event right fade-up">
+
+<span class="date">28 Feb 2026</span>
+
+<h3>🌅 Our Adventure</h3>
+
+<p>
+Our first ride will always be memorable for me 🩷
+</p>
+
+<img src="assets/images/timeline4.jpg" alt="Memory 4">
+
+</div>
+
+<div class="event left fade-up">
+
+<span class="date">Today ❤️</span>
+
+<h3>✨ Forever Continues...</h3>
+
+<p>
+Our story is still being written. Endless memories still in the making💝💕.
+</p>
+
+<img src="assets/images/timeline5.jpg" alt="Memory 5">
+
+</div>
+
+</div>
+
+</section>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

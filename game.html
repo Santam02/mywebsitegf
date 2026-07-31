@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Will You Be Mine? ❤️</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+
+        body{
+            overflow:hidden;
+            background:linear-gradient(135deg,#1b0f23,#ff4d88,#ff8fb7);
+        }
+
+        .game-container{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            text-align:center;
+            padding:20px;
+            position:relative;
+        }
+
+        h1{
+            font-size:58px;
+            margin-bottom:15px;
+        }
+
+        .subtitle{
+            color:#f3f3f3;
+            margin-bottom:40px;
+            font-size:20px;
+        }
+
+        .buttons{
+
+            position:relative;
+
+            width:320px;
+
+            height:170px;
+
+        }
+
+        button{
+
+            border:none;
+
+            cursor:pointer;
+
+            padding:18px 35px;
+
+            font-size:20px;
+
+            border-radius:50px;
+
+            transition:.3s;
+
+        }
+
+        #yesBtn{
+
+            background:#ff4d88;
+
+            color:white;
+
+            position:absolute;
+
+            left:20px;
+
+            top:60px;
+
+        }
+
+        #yesBtn:hover{
+
+            transform:scale(1.08);
+
+        }
+
+        #noBtn{
+
+            position:absolute;
+
+            right:20px;
+
+            top:60px;
+
+            background:white;
+
+            color:#ff4d88;
+
+        }
+
+        #result{
+
+            margin-top:50px;
+
+            font-size:34px;
+
+            display:none;
+
+            animation:fadeUp .8s;
+
+        }
+
+        .heart{
+
+            position:fixed;
+
+            font-size:24px;
+
+            pointer-events:none;
+
+            animation:floatHeart 5s linear forwards;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="floating-hearts"></div>
+
+<div class="game-container">
+
+<h1>Will You Be Mine Forever? ❤️</h1>
+
+<p class="subtitle">
+Try clicking "No"... if you can 😄
+</p>
+
+<div class="buttons">
+
+<button id="yesBtn">
+YES ❤️
+</button>
+
+<button id="noBtn">
+NO 😅
+</button>
+
+</div>
+
+<div id="result">
+
+<h2>Yay!! ❤️🥳</h2>
+
+<p>
+You just made my day!
+</p>
+
+</div>
+
+</div>
+
+<script src="js/main.js"></script>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+
+const yesBtn = document.getElementById("yesBtn");
+
+const result = document.getElementById("result");
+
+/* Move the NO button */
+
+function moveButton(){
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    const x = Math.random() * maxX;
+
+    const y = Math.random() * maxY;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("touchstart",moveButton);
+
+/* YES button */
+
+yesBtn.addEventListener("click",()=>{
+
+    result.style.display="block";
+
+    if(typeof launchConfetti==="function"){
+        launchConfetti();
+    }
+
+    for(let i=0;i<40;i++){
+
+        const heart=document.createElement("div");
+
+        heart.className="heart";
+
+        heart.innerHTML="❤️";
+
+        heart.style.left=Math.random()*100+"vw";
+
+        heart.style.bottom="-30px";
+
+        heart.style.animationDuration=(3+Math.random()*3)+"s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>heart.remove(),6000);
+
+    }
+
+    yesBtn.innerHTML="Forever ❤️";
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memories ❤️</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+
+        body{
+            background:linear-gradient(135deg,#180b1f,#31153b,#ff4d88);
+        }
+
+        .gallery-page{
+            width:90%;
+            max-width:1300px;
+            margin:120px auto 60px;
+        }
+
+        .gallery-title{
+            text-align:center;
+            margin-bottom:50px;
+        }
+
+        .gallery-title h1{
+            font-size:50px;
+            margin-bottom:10px;
+        }
+
+        .gallery-title p{
+            color:#eee;
+        }
+
+        .gallery{
+
+            display:grid;
+
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+            gap:25px;
+
+        }
+
+        .photo{
+
+            overflow:hidden;
+
+            border-radius:20px;
+
+            position:relative;
+
+            cursor:pointer;
+
+            box-shadow:0 20px 40px rgba(0,0,0,.3);
+
+        }
+
+        .photo img{
+
+            width:100%;
+
+            height:320px;
+
+            object-fit:cover;
+
+            transition:.5s;
+
+        }
+
+        .photo:hover img{
+
+            transform:scale(1.1);
+
+        }
+
+        .caption{
+
+            position:absolute;
+
+            left:0;
+
+            right:0;
+
+            bottom:0;
+
+            padding:18px;
+
+            background:linear-gradient(transparent,rgba(0,0,0,.8));
+
+            transform:translateY(100%);
+
+            transition:.4s;
+
+        }
+
+        .photo:hover .caption{
+
+            transform:translateY(0);
+
+        }
+
+        .caption h3{
+
+            margin-bottom:5px;
+
+        }
+
+        .lightbox{
+
+            position:fixed;
+
+            inset:0;
+
+            background:rgba(0,0,0,.95);
+
+            display:none;
+
+            align-items:center;
+
+            justify-content:center;
+
+            z-index:9999;
+
+        }
+
+        .lightbox img{
+
+            max-width:90%;
+
+            max-height:85%;
+
+            border-radius:20px;
+
+        }
+
+        .close{
+
+            position:absolute;
+
+            top:25px;
+
+            right:35px;
+
+            font-size:45px;
+
+            cursor:pointer;
+
+            color:white;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+<nav>
+
+<div class="logo">
+❤️ Forever
+</div>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="timeline.html">Timeline</a></li>
+
+<li><a href="gallery.html">Gallery</a></li>
+
+<li><a href="letters.html">Letters</a></li>
+
+<li><a href="game.html">Game</a></li>
+
+<li><a href="surprise.html">Surprise</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<section class="gallery-page">
+
+<div class="gallery-title">
+
+<h1>Our Beautiful Memories ❤️</h1>
+
+<p>
+To my prettiest gf ❤️
+A small collection of our memories.
+</p>
+
+</div>
+
+<div class="gallery">
+
+<div class="photo">
+
+<img src="assets/images/photo1.jpg">
+
+<div class="caption">
+
+<h3>My Heart Taker</h3>
+
+<p>Chummah 😘 </p>
+
+</div>
+
+</div>
+
+<div class="photo">
+
+<img src="assets/images/photo2.jpg">
+
+<div class="caption">
+
+<h3>Moments Together</h3>
+
+<p>💓</p>
+
+</div>
+
+</div>
+
+<div class="photo">
+
+<img src="assets/images/photo3.jpg">
+
+<div class="caption">
+
+<h3>Perfect Day</h3>
+
+<p>Forever together ❤️</p>
+
+</div>
+
+</div>
+
+<div class="photo">
+
+<img src="assets/images/photo4.jpg">
+
+<div class="caption">
+
+<h3>Favorite Picture</h3>
+
+<p>💘</p>
+
+</div>
+
+</div>
+
+<div class="photo">
+
+<img src="assets/images/photo5.jpg">
+
+<div class="caption">
+
+<h3>Special Moment</h3>
+
+<p>Love you soooo much💞</p>
+
+</div>
+
+</div>
+
+<div class="photo">
+
+<img src="assets/images/photo6.jpg">
+
+<div class="caption">
+
+<h3>My Cutieeepie 😚</h3>
+
+<p>Endless love💝</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<div class="lightbox">
+
+<span class="close">&times;</span>
+
+<img id="preview">
+
+</div>
+
+<script src="js/gallery.js"></script>
+
+</body>
+</html>

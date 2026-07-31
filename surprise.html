@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Surprise ❤️</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        body{
+            background:linear-gradient(135deg,#120815,#2d1038,#ff4d88);
+            overflow-x:hidden;
+        }
+
+        .surprise-container{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            text-align:center;
+            padding:30px;
+        }
+
+        h1{
+            font-size:55px;
+            margin-bottom:20px;
+        }
+
+        .gift-box{
+            width:180px;
+            height:180px;
+            position:relative;
+            cursor:pointer;
+            margin:40px 0;
+            transition:.4s;
+        }
+
+        .gift-box:hover{
+            transform:scale(1.05);
+        }
+
+        .gift-base{
+            width:180px;
+            height:120px;
+            background:#ff4d88;
+            border-radius:12px;
+            position:absolute;
+            bottom:0;
+            box-shadow:0 20px 40px rgba(0,0,0,.3);
+        }
+
+        .gift-lid{
+            width:190px;
+            height:40px;
+            background:#ff80aa;
+            position:absolute;
+            top:15px;
+            left:-5px;
+            border-radius:12px;
+            transition:.8s;
+            transform-origin:left;
+        }
+
+        .ribbon-v{
+            position:absolute;
+            width:20px;
+            height:180px;
+            background:#fff;
+            left:80px;
+            top:0;
+        }
+
+        .ribbon-h{
+            position:absolute;
+            width:190px;
+            height:20px;
+            background:#fff;
+            left:-5px;
+            top:70px;
+        }
+
+        .message{
+            display:none;
+            max-width:700px;
+            background:rgba(255,255,255,.12);
+            backdrop-filter:blur(20px);
+            border-radius:20px;
+            padding:35px;
+            animation:fadeUp .8s;
+        }
+
+        .message h2{
+            margin-bottom:20px;
+        }
+
+        .message p{
+            line-height:1.8;
+            color:#f5f5f5;
+        }
+
+        .open .gift-lid{
+            transform:rotate(-35deg) translate(-40px,-40px);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="floating-hearts"></div>
+
+<div class="surprise-container">
+
+<h1>One Last Surprise ❤️</h1>
+
+<p>Tap the gift to open it.</p>
+
+<div class="gift-box gift" id="gift">
+
+    <div class="gift-lid"></div>
+
+    <div class="gift-base"></div>
+
+    <div class="ribbon-v"></div>
+
+    <div class="ribbon-h"></div>
+
+</div>
+
+<div class="message" id="message">
+
+<h2>💖 Forever Starts Today 💖</h2>
+
+<p>
+Forever doesn't begin someday—it begins today, with you. ❤️
+
+Every heartbeat, every dream, and every tomorrow feels more beautiful because you're in it. Here's to a love that grows deeper with every sunrise and a forever that starts now.
+
+I love you, always, my dearest "Mamai" , "Snigu" , "Anaesthesia" , "Sweetheart" , "Baby" and "my Everything". 😘🩷❤️💗💞
+Thank you for visiting our little corner of my heart.
+❤️
+</p>
+
+</div>
+
+</div>
+
+<script src="js/main.js"></script>
+
+<script>
+
+const gift = document.getElementById("gift");
+const message = document.getElementById("message");
+
+gift.addEventListener("click",()=>{
+
+    gift.classList.add("open");
+
+    message.style.display="block";
+
+    if(typeof launchConfetti==="function"){
+        launchConfetti();
+    }
+
+    for(let i=0;i<60;i++){
+
+        const heart=document.createElement("div");
+
+        heart.innerHTML="❤️";
+
+        heart.style.position="fixed";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.bottom="-20px";
+        heart.style.fontSize=(20+Math.random()*25)+"px";
+        heart.style.animation="floatHeart 5s linear forwards";
+        heart.style.pointerEvents="none";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>heart.remove(),5500);
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
